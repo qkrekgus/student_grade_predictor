@@ -18,7 +18,8 @@ def main():
     print("메뉴를 선택하세요.")
     print("1. 성적 예측")
     print("2. 두 성적 조합 비교")
-    choice = input("선택 (1 또는 2): ").strip()
+    print("3. 목표 점수까지 남은 점수 확인")
+    choice = input("선택 (1, 2 또는 3): ").strip()
 
     if choice == "1":
         g1 = float(input("1차 성적(G1)을 입력하세요: "))
@@ -40,8 +41,20 @@ def main():
         print(f"A 조합 예상 최종 성적: {a_grade:.1f} / 20점")
         print(f"B 조합 예상 최종 성적: {b_grade:.1f} / 20점")
         print(f"두 예측의 점수 차이: {score_difference:.1f}점")
+    elif choice == "3":
+        g1 = float(input("1차 성적(G1)을 입력하세요: "))
+        g2 = float(input("2차 성적(G2)을 입력하세요: "))
+        target_grade = float(input("목표 최종 성적을 입력하세요: "))
+        predicted_grade = predict_grade(model, g1, g2)
+
+        print(f"예상 최종 성적: {predicted_grade:.1f} / 20점")
+        if predicted_grade >= target_grade:
+            print("예상 점수가 목표에 도달했어요")
+        else:
+            points_remaining = target_grade - predicted_grade
+            print(f"목표까지 {points_remaining:.1f}점 부족합니다.")
     else:
-        print("잘못된 선택입니다. 1 또는 2를 입력해 주세요.")
+        print("잘못된 선택입니다. 1, 2 또는 3을 입력해 주세요.")
 
 
 if __name__ == "__main__":
